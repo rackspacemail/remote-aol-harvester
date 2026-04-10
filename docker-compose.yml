@@ -1,0 +1,17 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  session-harvester:
+    build: .
+    ports:
+      - "5000:5000"  # Web interface
+      - "9222:9222"  # Chrome remote debugging
+    volumes:
+      - ./sessions:/tmp/aol_sessions
+      - ./logs:/app/logs
+    environment:
+      - FLASK_ENV=production
+      - TELEGRAM_BOT_TOKEN=your_bot_token
+      - TELEGRAM_CHAT_ID=your_chat_id
+    restart: always
